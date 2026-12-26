@@ -1,0 +1,316 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-navy: #07263d;
+  --color-navy-deep: #041828;
+  --color-navy-soft: #0e3857;
+  --color-brand-blue: #0066a9;
+  --color-brand-blue-dark: #005187;
+  --color-sun-yellow: #f5c123;
+  --color-sun-yellow-hover: #ffcf3f;
+  --color-pale-sun: #ffefb8;
+  --color-sky-mist: #e1eef7;
+  --color-cloud: #f3f7fa;
+  --color-line: #d3dfe8;
+  --color-muted: #4a5b67;
+  --font-display: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
+  --font-sans: var(--font-hanken), "Hanken Grotesk", sans-serif;
+}
+
+:root {
+  --navy: #07263d;
+  --blue: #0066a9;
+  --yel: #f5c123;
+  --sun: #ffefb8;
+  --sky: #e1eef7;
+  --cloud: #f3f7fa;
+  --line: #d3dfe8;
+  --mut: #4a5b67;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #f3f7fa;
+  color: #07263d;
+}
+
+body {
+  font-family: var(--font-hanken), "Hanken Grotesk", system-ui, -apple-system, sans-serif;
+  background-color: #f3f7fa;
+  color: #07263d;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-bricolage), "Bricolage Grotesque", system-ui, sans-serif;
+}
+
+/* Signature photo depth gradient scrims */
+.scrim-navy {
+  background: linear-gradient(
+    180deg,
+    rgba(7, 38, 61, 0.04) 0%,
+    rgba(7, 38, 61, 0.25) 40%,
+    rgba(7, 38, 61, 0.8) 76%,
+    rgba(7, 38, 61, 0.96) 100%
+  );
+}
+
+.scrim-hero {
+  background: linear-gradient(
+    108deg,
+    rgba(4, 24, 40, 0.94) 0%,
+    rgba(7, 38, 61, 0.78) 46%,
+    rgba(7, 38, 61, 0.24) 100%
+  );
+}
+
+.scrim-card {
+  background: linear-gradient(
+    180deg,
+    rgba(7, 38, 61, 0.02) 25%,
+    rgba(7, 38, 61, 0.58) 62%,
+    rgba(4, 24, 40, 0.95) 100%
+  );
+}
+
+/* Subtle architectural grid texture for hero/dark bands */
+.bg-grid-soft {
+  background-image: linear-gradient(rgba(225, 238, 247, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(225, 238, 247, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-dots-light {
+  background-image: radial-gradient(rgba(7, 38, 61, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Giant footer watermark gradient text */
+.footer-watermark {
+  background: linear-gradient(
+    180deg,
+    rgba(225, 238, 247, 0.24) 0%,
+    rgba(0, 102, 169, 0.16) 46%,
+    rgba(7, 38, 61, 0) 98%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  user-select: none;
+}
+
+/* Infinite marquee animation */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 42s linear infinite;
+}
+
+.marquee-wrap:hover .animate-marquee,
+.marquee-wrap:hover .animate-marquee-slow {
+  animation-play-state: paused;
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(90deg, transparent 0%, black 12%, black 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 12%, black 88%, transparent 100%);
+}
+
+/* Hide scrollbars cleanly for horizontal rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Floating subtle accent motion */
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+/* Subtle focus rings for accessibility */
+:focus-visible {
+  outline: 2px solid #0066a9;
+  outline-offset: 3px;
+}
+
+/* Tactile modern skeuomorphic button system */
+.btn-skeu-yellow {
+  background: linear-gradient(180deg, #ffd64a 0%, #f5c123 55%, #e2a908 100%);
+  border: 1px solid #c99606;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -2px 0 rgba(161, 114, 0, 0.35),
+    0 6px 14px rgba(7, 38, 61, 0.16),
+    0 2px 4px rgba(7, 38, 61, 0.12);
+}
+.btn-skeu-yellow:hover {
+  background: linear-gradient(180deg, #ffde6b 0%, #f8ca34 55%, #e7b112 100%);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.78),
+    inset 0 -2px 0 rgba(161, 114, 0, 0.35),
+    0 9px 20px rgba(7, 38, 61, 0.2),
+    0 3px 6px rgba(7, 38, 61, 0.14);
+  transform: translateY(-1px);
+}
+.btn-skeu-yellow:active {
+  transform: translateY(1.5px);
+  box-shadow:
+    inset 0 2px 4px rgba(133, 94, 0, 0.35),
+    0 2px 4px rgba(7, 38, 61, 0.14);
+}
+
+.btn-skeu-navy {
+  background: linear-gradient(180deg, #13466b 0%, #07263d 65%, #041929 100%);
+  border: 1px solid #031320;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.45),
+    0 6px 14px rgba(7, 38, 61, 0.24),
+    0 2px 4px rgba(7, 38, 61, 0.18);
+}
+.btn-skeu-navy:hover {
+  background: linear-gradient(180deg, #195580 0%, #0b324f 65%, #051e31 100%);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.45),
+    0 9px 20px rgba(7, 38, 61, 0.28),
+    0 3px 6px rgba(7, 38, 61, 0.2);
+  transform: translateY(-1px);
+}
+.btn-skeu-navy:active {
+  transform: translateY(1.5px);
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.5),
+    0 2px 4px rgba(7, 38, 61, 0.16);
+}
+
+.btn-skeu-white {
+  background: linear-gradient(180deg, #ffffff 0%, #f5f9fc 65%, #e5eef5 100%);
+  border: 1px solid #c3d3df;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -2px 0 rgba(7, 38, 61, 0.08),
+    0 5px 12px rgba(7, 38, 61, 0.09),
+    0 1px 3px rgba(7, 38, 61, 0.06);
+}
+.btn-skeu-white:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #eef5fb 70%, #dde9f3 100%);
+  box-shadow:
+    inset 0 1.5px 0 #ffffff,
+    inset 0 -2px 0 rgba(7, 38, 61, 0.1),
+    0 8px 18px rgba(7, 38, 61, 0.12),
+    0 2px 5px rgba(7, 38, 61, 0.08);
+  transform: translateY(-1px);
+}
+.btn-skeu-white:active {
+  transform: translateY(1.5px);
+  box-shadow:
+    inset 0 2px 4px rgba(7, 38, 61, 0.14),
+    0 1px 3px rgba(7, 38, 61, 0.08);
+}
+
+.btn-skeu-blue {
+  background: linear-gradient(180deg, #1b82c7 0%, #0066a9 65%, #004e82 100%);
+  border: 1px solid #003e69;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.3),
+    0 6px 14px rgba(0, 102, 169, 0.28),
+    0 2px 4px rgba(7, 38, 61, 0.16);
+}
+.btn-skeu-blue:hover {
+  background: linear-gradient(180deg, #2790d6 0%, #0872b8 65%, #005791 100%);
+  transform: translateY(-1px);
+}
+.btn-skeu-blue:active {
+  transform: translateY(1.5px);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.35);
+}
+
+.btn-skeu-ghost {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.1) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1.5px 0 rgba(0, 0, 0, 0.2),
+    0 6px 16px rgba(4, 24, 40, 0.2);
+}
+.btn-skeu-ghost:hover {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.16) 100%);
+  transform: translateY(-1px);
+}
+.btn-skeu-ghost:active {
+  transform: translateY(1.5px);
+}
+
+.badge-skeu-dark {
+  background: linear-gradient(180deg, #13466b 0%, #07263d 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.25),
+    inset 0 -1.5px 2px rgba(0, 0, 0, 0.45),
+    0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.badge-skeu-yellow {
+  background: linear-gradient(180deg, #ffe06b 0%, #f5c123 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.7),
+    inset 0 -1.5px 2px rgba(161, 114, 0, 0.35),
+    0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.badge-skeu-white {
+  background: linear-gradient(180deg, #ffffff 0%, #e6eef5 100%);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 -1px 2px rgba(7, 38, 61, 0.15),
+    0 1px 3px rgba(0, 0, 0, 0.18);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
