@@ -314,17 +314,48 @@ export function Footer() {
           </div>
         </div>
 
-        {/* 4. GIANT GRADIENT WATERMARK WORDMARK — placed cleanly BELOW the links section */}
+        {/* 4. GIANT GRADIENT WATERMARK WORDMARK — letters glide in one by one */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-1 -mb-3 sm:-mb-5 lg:-mb-6 text-center overflow-hidden"
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: "some" }}
+          variants={{
+            hidden: {},
+            show: {
+              transition: {
+                staggerChildren: 0.08,
+                delayChildren: 0.05,
+              },
+            },
+          }}
+          className="mt-1 -mb-3 sm:-mb-5 lg:-mb-6 text-center overflow-hidden select-none"
           aria-hidden="true"
         >
-          <span className="footer-watermark block font-display font-extrabold uppercase tracking-[-0.04em] leading-[0.86] text-[clamp(2.9rem,9.6vw,7.8rem)] whitespace-nowrap">
-            SUKRUPA USA
+          <span className="inline-flex items-baseline justify-center font-display font-extrabold uppercase tracking-[-0.04em] leading-[0.86] text-[clamp(2.9rem,9.6vw,7.8rem)] whitespace-nowrap">
+            {"SUKRUPA USA".split("").map((char, idx) => (
+              <motion.span
+                key={`${char}-${idx}`}
+                variants={{
+                  hidden: { opacity: 0, y: 42, filter: "blur(6px)" },
+                  show: {
+                    opacity: 1,
+                    y: 0,
+                    filter: "blur(0px)",
+                    transition: {
+                      duration: 0.65,
+                      ease: [0.16, 1, 0.3, 1],
+                    },
+                  },
+                }}
+                className={
+                  char === " "
+                    ? "inline-block w-[0.28em]"
+                    : "footer-watermark inline-block will-change-transform"
+                }
+              >
+                {char === " " ? "\u00A0" : char}
+              </motion.span>
+            ))}
           </span>
         </motion.div>
 
