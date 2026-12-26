@@ -83,9 +83,6 @@ export function Footer() {
       />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-grid-soft opacity-40" />
 
-      {/* Top accent divider */}
-      <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-brand-blue/60 to-transparent" />
-
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 pt-11 sm:pt-12">
         {/* 1. Centered Hero CTA Block (compact to fit single desktop viewport) */}
         <motion.div
@@ -153,7 +150,7 @@ export function Footer() {
         </motion.div>
 
         {/* 2. Subtle Monochrome Trust / Pillar Strip (faded edges like reference) */}
-        <div className="mt-5 sm:mt-6 marquee-wrap marquee-mask overflow-hidden py-1.5 border-b border-white/10 pb-5">
+        <div className="mt-5 sm:mt-6 marquee-wrap marquee-mask overflow-hidden py-1.5 pb-5">
           <div className="animate-marquee-slow flex items-center gap-12 sm:gap-16">
             {[...TRUST_BADGES, ...TRUST_BADGES, ...TRUST_BADGES, ...TRUST_BADGES].map(
               (b, idx) => {
@@ -332,7 +329,7 @@ export function Footer() {
         </motion.div>
 
         {/* 5. Legal Bottom Bar */}
-        <div className="py-3.5 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-sky-mist/50">
+        <div className="py-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-sky-mist/50">
           <p>© {new Date().getFullYear()} SUKRUPA USA. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-5">
             <Link href="/policies#privacy" className="hover:text-white transition-colors">
